@@ -9,8 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       <nixos-hardware/dell/xps/15-9500/nvidia>
-      ./design.nix
-      ./gamer.nix
+      ./config/nixos
     ];
 
   # Bootloader.
@@ -45,10 +44,6 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  # You can disable this if you're only using the Wayland session.
-  #services.xserver.enable = true;
-
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
@@ -56,12 +51,6 @@
 
   #switch displayManager to ly
   #services.displayManager.ly.enable = true;
-
-  # Configure keymap in X11
-  #services.xserver.xkb = {
-  #  layout = "us";
-  #  variant = "";
-  #};
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -82,16 +71,6 @@
     #media-session.enable = true;
   };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.dragon = {
-    isNormalUser = true;
-    description = "Gabrielle Geppert";
-    extraGroups = [ "networkmanager" "wheel" ];
-  };
-
   # Install firefox.
   programs.firefox.enable = true;
 
@@ -103,20 +82,11 @@
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   #  wget
-    kitty
-    nemo
+    kitty #terminal
+    nemo  #file explorer
     nix-search-cli
-    #kdePackages.kate
-    gimp
-    anki
-    vscodium
-    #vscode-extensions.jeff-hykin.better-nix-syntax
-    inkscape
-    github-desktop
-    nix-direnv
-    godot
-    racket
-    swi-prolog
+
+    anki  #move to home manager
   ];
 
   #remove some preinstalled kde packages
@@ -128,27 +98,21 @@
   ];
 
   environment.shellAliases = {
-    editconf = "codium /etc/nixos/configuration.nix";
-    editdesign = "codium /etc/nixos/design.nix";
+    editconf = "code /etc/nixos/.";
+    #editdesign = "codium /etc/nixos/design.nix";
     update = "sudo nixos-rebuild switch";
     trash-gen = "sudo nix-collect-garbage -d";
-    code = "codium";
+    #code = "codium";
   };
 
   #flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-    #allow easier flake/shell environment setup
-  programs.direnv = {
+  
+  #better rebuild function, cant get it to work tho
+  programs.nh = {
     enable = true;
-    nix-direnv.enable = true;
-    enableBashIntegration = true;
+    flake = "/etc/nixos/";
   };
-  programs.bash = {
-    enable = true;
-    shellInit =''eval "$(direnv hook bash)"'';
-  };
-  programs.nh.enable = true;
-  programs.git.enable = true;
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
