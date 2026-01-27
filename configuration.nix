@@ -71,23 +71,17 @@
     #media-session.enable = true;
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
+  #base system packages
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
     kitty #terminal
     nemo  #file explorer
     nix-search-cli
-
-    anki  #move to home manager
   ];
+  # Install firefox.
+  programs.firefox.enable = true;
 
   #remove some preinstalled kde packages
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
@@ -97,13 +91,6 @@
     kate
   ];
 
-  environment.shellAliases = {
-    editconf = "code /etc/nixos/.";
-    #editdesign = "codium /etc/nixos/design.nix";
-    update = "sudo nixos-rebuild switch";
-    trash-gen = "sudo nix-collect-garbage -d";
-    #code = "codium";
-  };
 
   #flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

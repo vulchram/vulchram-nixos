@@ -1,6 +1,17 @@
 { pkgs, ... }:
 
 {
+  #visual packages for kde
+  home.packages = with pkgs; [
+    papirus-folders #might delete if i can manage by myself
+    papirus-icon-theme
+    #eww
+    #kdePackages.krohnkite  #reenable when there is plasma manager support
+    kdePackages.aurorae
+    kde-rounded-corners
+    polonium    #replacement for krohnkite while plasma manager works on support
+  ];
+
   #plasma-manager: configure kde settings declaratively
   programs.plasma = {
     enable = true;
@@ -106,54 +117,7 @@
       wallpaper = "/home/dragon/Pictures/wallpapers/space-background-edited.png";
       wallpaperFillMode = "tile";
     };
-    window-rules = [{
-      description = "firefox transparency exceptions";
-      match.window-class.value = "firefox";
-      match.window-class.type = "substring";
-      match.window-class.match-whole= false;
-      apply = {
-        opacityactive = {
-          apply = "force";
-          value = 85;
-        };
-      };
-    }{
-      description = "steam apps transparency exceptions";
-      match.window-class.value = "steam_app";
-      match.window-class.type = "substring";
-      match.window-class.match-whole= false;
-      apply = {
-        opacityactive = {
-          apply = "force";
-          value = 100;
-        };
-      };
-    }{
-      description = "game transparency exceptions";
-      match.window-class.value = "Minecraft";
-      match.window-class.type = "substring";
-      match.window-class.match-whole= false;
-      apply = {
-        opacityactive = {
-          apply = "force";
-          value = 100;
-        };
-      };
-    }{
-      description = "force transparency on all windows";
-      match.window-types = ["normal" "dialog" "utility"];
-      apply = {
-        opacityactive = {
-          apply = "force";
-          value = 72;
-        };
-        opacityinactive = {
-          apply = "force";
-          value = 70;
-        };
-      };
-    }];
-
+   
     powerdevil = {
       AC.keyboardBrightness = 40;
       AC.whenLaptopLidClosed = "hibernate";

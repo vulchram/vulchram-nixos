@@ -2,10 +2,6 @@
 {
   #programming/development stuff
   environment.systemPackages = with pkgs; [
-    #class resources spring 2026
-    godot
-    racket
-    swi-prolog
     #framework stuff
     github-desktop
     nix-direnv

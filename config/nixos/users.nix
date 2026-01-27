@@ -29,10 +29,6 @@ in
       imports = [
         ../home
       ];
-        #programs.eww = {
-        #    enable = true;
-        #    configDir = "/home/dragon/theming/eww-buttons";
-        #};
       home.stateVersion = "25.11";
     };
   };
