@@ -121,6 +121,7 @@
     powerdevil = {
       AC.keyboardBrightness = 40;
       AC.whenLaptopLidClosed = "hibernate";
+      AC.powerProfile = "balanced";
       battery = {
         keyboardBrightness = 40;
         whenLaptopLidClosed = "hibernate";
