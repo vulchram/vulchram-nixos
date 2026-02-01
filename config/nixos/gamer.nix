@@ -14,7 +14,6 @@ in
         (GPUOffloadApp steam "steam")
         (GPUOffloadApp prismlauncher "org.prismlauncher.PrismLauncher")
 
-        vesktop     #discord
         prismlauncher   #minecraft
         #lutris      #gaming compat
     ];
