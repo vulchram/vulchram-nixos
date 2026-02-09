@@ -65,7 +65,8 @@
         translucency.enable = true;
         blur = {
           enable = true;
-          strength = 10;
+          noiseStrength = 10;
+          strength = 15;
         };
       };
       nightLight = {
@@ -103,7 +104,7 @@
       hiding = "none";
       lengthMode = "fill";
       location = "bottom";
-      opacity = "translucent";
+      opacity = "opaque";
       screen = "all";
       alignment = "center";
       floating = true;
@@ -111,11 +112,11 @@
 
     workspace = {
       lookAndFeel = "org.kde.breezedark.desktop";
-      colorScheme = "Starry";
+      colorScheme = "Dragon";
       iconTheme = "Papirus";
       #wallpaperPictureOfTheDay.provider = "apod";
-      wallpaper = "/home/dragon/Pictures/wallpapers/space-background-edited.png";
-      wallpaperFillMode = "tile";
+      wallpaper = "/home/dragon/Pictures/wallpapers/custom space paper.png";
+      wallpaperFillMode = "preserveAspectCrop";
     };
    
     powerdevil = {

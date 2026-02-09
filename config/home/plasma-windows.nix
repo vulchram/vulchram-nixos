@@ -2,7 +2,29 @@
 #window rules (mostly transparency) 
 {
     programs.plasma = {
-        window-rules = [
+        window-rules = [{
+            description = "godot transparency exceptions";
+            match.window-class.value = "godot";
+            match.window-class.type = "substring";
+            match.window-class.match-whole= false;
+            apply = {
+                opacityactive = {
+                    apply = "force";
+                    value = 100;
+                };
+            };
+        }{
+            description = "gimp transparency exceptions";
+            match.window-class.value = "gimp";
+            match.window-class.type = "substring";
+            match.window-class.match-whole= false;
+            apply = {
+                opacityactive = {
+                    apply = "force";
+                    value = 100;
+                };
+            };
+        }
             {
             description = "firefox transparency exceptions";
             match.window-class.value = "firefox";
@@ -11,7 +33,7 @@
             apply = {
                 opacityactive = {
                     apply = "force";
-                    value = 85;
+                    value = 100;
                 };
             };
         }{
@@ -42,11 +64,11 @@
             apply = {
                 opacityactive = {
                     apply = "force";
-                    value = 72;
+                    value = 92;
                 };
                 opacityinactive = {
                     apply = "force";
-                    value = 70;
+                    value = 90;
                 };
             };
         }];
