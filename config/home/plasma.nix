@@ -8,7 +8,7 @@
     #eww
     #kdePackages.krohnkite  #reenable when there is plasma manager support
     kdePackages.aurorae
-    kde-rounded-corners
+    #kde-rounded-corners
     polonium    #replacement for krohnkite while plasma manager works on support
   ];
 

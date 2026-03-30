@@ -9,5 +9,7 @@
     godot
     racket
     swi-prolog
+    rpi-imager
+    unityhub
   ];
 }
